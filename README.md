@@ -1,55 +1,84 @@
-# Repack Safe Installer
+# 🇵🇹 Repack Safe Installer
 
-**A Windows utility developed by Nuno Ricardo (`@numipiri-maker`).**
+**Uma ferramenta para Windows, desenvolvida por Nuno Ricardo.**
 
-Repack Safe Installer is an independent Windows project created after extensive troubleshooting of installation failures involving errors such as `Unarc.dll` and `ISDone.dll`.
+O Repack Safe Installer nasceu de um problema real: falhas sucessivas durante instalações de software altamente comprimido, acompanhadas por erros como `Unarc.dll` e `ISDone.dll`.
 
-The project was born from a real-world problem: repeated installation failures despite trying several troubleshooting methods and Windows configurations.
+Depois de várias tentativas, experiências e testes com diferentes configurações do Windows, foi encontrada uma abordagem que resolveu o problema no ambiente do próprio criador.
 
-After extensive testing, a different approach to preparing the Windows installation environment finally worked in the developer's own system.
+Dessa experiência nasceu este projeto.
 
-The goal is to make that approach easier to test and use by other Windows users.
+O objetivo é disponibilizar uma ferramenta simples que automatize determinadas tarefas de preparação do ambiente de instalação do Windows e que possa ser testada e melhorada pela comunidade.
 
-## 🎯 Project Goals
+## 🎯 Objetivos do projeto
 
-- Help troubleshoot common installation failures.
-- Prepare a more suitable temporary installation environment.
-- Automate selected preparation and cleanup tasks.
-- Make the process accessible through a simple script.
-- Collect feedback and improve compatibility through community testing.
+- Ajudar a investigar erros comuns durante instalações.
+- Preparar um ambiente temporário de instalação mais adequado.
+- Automatizar tarefas de preparação e limpeza.
+- Simplificar procedimentos técnicos através de um único script.
+- Partilhar a solução com a comunidade.
+- Recolher opiniões, sugestões e resultados de testes.
 
-## ⚙️ Current Status
+## ⚙️ Funcionalidades
 
-**Development version — Community testing planned.**
+A versão atual inclui:
 
-The project has worked in the developer's own environment, but compatibility with different Windows systems and hardware configurations still needs to be tested.
+- Deteção automática do instalador.
+- Seleção da pasta de destino.
+- Redirecionamento das variáveis TEMP e TMP.
+- Utilização de SUBST para simplificar caminhos.
+- Gestão de memória virtual.
+- Gestão de exclusões do Windows Defender.
+- Ajustes temporários de configuração do sistema.
+- Limpeza após a instalação.
 
-Repack Safe Installer is not guaranteed to fix every `Unarc.dll` or `ISDone.dll` error.
+## 🌍 Idiomas
 
-## 🛠️ Development
+Está prevista uma interface bilingue:
 
-This project is developed independently by **Nuno Ricardo**.
+- 🇵🇹 Português
+- 🇬🇧 Inglês
 
-It is based on practical troubleshooting, experimentation and testing in Windows environments.
+O utilizador poderá escolher o idioma no início da execução.
 
-Community feedback, testing and suggestions are welcome.
+## 🚧 Estado do projeto
 
-## ⚠️ Important Notes
+**Em desenvolvimento — preparação para testes da comunidade.**
 
-- This utility modifies selected Windows settings during its operation.
-- Always review scripts before running them.
-- Back up important data before testing system utilities.
-- Run only software you trust.
-- Results may vary depending on the Windows configuration, hardware and installation source.
+A ferramenta foi desenvolvida e testada inicialmente no ambiente do seu criador.
 
-## 👤 Author
+Ainda é necessário testar o seu comportamento em diferentes computadores, versões do Windows e configurações de hardware.
+
+O Repack Safe Installer não garante a resolução de todos os erros `Unarc.dll` ou `ISDone.dll`.
+
+## ⚠️ Avisos importantes
+
+- O script executa operações que alteram determinadas configurações do Windows.
+- Algumas exclusões do Windows Defender podem permanecer ativas após a instalação.
+- Recomenda-se rever o código antes da execução.
+- Faz sempre uma cópia de segurança dos teus dados importantes.
+- Utiliza apenas instaladores e software provenientes de fontes em que confies.
+
+## 🤝 Comunidade
+
+Este projeto pretende ser partilhado com a comunidade.
+
+Todos são bem-vindos a utilizar, estudar, modificar e contribuir para a sua evolução, respeitando a licença e mantendo o reconhecimento da autoria original.
+
+Sugestões, testes e melhorias são bem-vindos!
+
+## 👤 Autor e créditos
 
 **Nuno Ricardo**
 
 GitHub: [@numipiri-maker](https://github.com/numipiri-maker)
 
-Original project: [Repack Safe Installer](https://github.com/numipiri-maker/Repack-Safe-Installer)
+Projeto original: [Repack Safe Installer](https://github.com/numipiri-maker/Repack-Safe-Installer)
+
+A autoria do projeto original deve ser sempre reconhecida nas versões partilhadas ou modificadas.
 
 ---
 
-*Created and maintained by Nuno Ricardo. Please preserve the original author attribution when sharing or modifying this project.*
+**Desenvolvido em Portugal 🇵🇹**
+
+*Um projeto independente, nascido de um problema real e desenvolvido através de experimentação e testes.*
