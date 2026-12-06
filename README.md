@@ -1,84 +1,65 @@
-# 🇵🇹 Repack Safe Installer
+# Repack Safe Installer
 
-**Uma ferramenta para Windows, desenvolvida por Nuno Ricardo.**
+**Uma ferramenta para Windows, criada a partir de problemas reais de instalação e desenvolvida através de um longo processo de investigação, testes e aprendizagem.**
 
-O Repack Safe Installer nasceu de um problema real: falhas sucessivas durante instalações de software altamente comprimido, acompanhadas por erros como `Unarc.dll` e `ISDone.dll`.
+O **Repack Safe Installer** é uma ferramenta bilingue (Português e Inglês), desenvolvida para preparar o ambiente do Windows antes de processos de instalação e descompressão exigentes.
 
-Depois de várias tentativas, experiências e testes com diferentes configurações do Windows, foi encontrada uma abordagem que resolveu o problema no ambiente do próprio criador.
+O projeto nasceu depois de sucessivas falhas de instalação associadas a erros como `Unarc.dll` e `ISDone.dll`, mesmo após várias tentativas de resolução através dos métodos habitualmente recomendados.
 
-Dessa experiência nasceu este projeto.
+## 🚀 Como utilizar
 
-O objetivo é disponibilizar uma ferramenta simples que automatize determinadas tarefas de preparação do ambiente de instalação do Windows e que possa ser testada e melhorada pela comunidade.
-
-## 🎯 Objetivos do projeto
-
-- Ajudar a investigar erros comuns durante instalações.
-- Preparar um ambiente temporário de instalação mais adequado.
-- Automatizar tarefas de preparação e limpeza.
-- Simplificar procedimentos técnicos através de um único script.
-- Partilhar a solução com a comunidade.
-- Recolher opiniões, sugestões e resultados de testes.
+1. Descarrega a versão mais recente do ficheiro `.bat`.
+2. Coloca-o na pasta onde se encontram os ficheiros de instalação.
+3. Executa-o como Administrador.
+4. Seleciona o idioma pretendido.
+5. Escolhe a unidade e a pasta de destino.
+6. Segue as instruções apresentadas no ecrã.
 
 ## ⚙️ Funcionalidades
 
-A versão atual inclui:
-
 - Deteção automática do instalador.
-- Seleção da pasta de destino.
-- Redirecionamento das variáveis TEMP e TMP.
-- Utilização de SUBST para simplificar caminhos.
-- Gestão de memória virtual.
-- Gestão de exclusões do Windows Defender.
-- Ajustes temporários de configuração do sistema.
-- Limpeza após a instalação.
+- Configuração de diretórios temporários (`TEMP` e `TMP`).
+- Criação de uma unidade virtual temporária através de `SUBST`, para encurtar o caminho dos ficheiros de origem.
+- Preparação do ambiente do sistema para a instalação.
+- Configuração temporária de parâmetros de energia do processador.
+- Execução do instalador com prioridade elevada.
+- Gestão de exclusões do Microsoft Defender.
+- Acompanhamento de determinados processos auxiliares de descompressão.
+- Recuperação de algumas configurações após a instalação.
 
-## 🌍 Idiomas
+A disponibilidade e o comportamento de algumas funcionalidades podem variar consoante a versão do Windows e a configuração do computador.
 
-Está prevista uma interface bilingue:
+## ⚠️ Informação importante
 
-- 🇵🇹 Português
-- 🇬🇧 Inglês
+- Requer permissões de Administrador.
+- Altera temporariamente determinadas configurações do Windows.
+- As exclusões do Microsoft Defender podem reduzir a proteção contra ameaças. Revê sempre as exclusões aplicadas.
+- A configuração adicional de memória virtual não é garantida em todas as unidades.
+- Os ficheiros temporários podem ser mantidos para diagnóstico.
+- Utiliza apenas ficheiros de instalação provenientes de fontes em que confias.
 
-O utilizador poderá escolher o idioma no início da execução.
+## 🧪 Testes
 
-## 🚧 Estado do projeto
+O projeto foi testado no computador do seu autor, incluindo instalações concluídas com sucesso e verificações de integridade dos ficheiros.
 
-**Em desenvolvimento — preparação para testes da comunidade.**
+Os resultados obtidos numa configuração específica não garantem o mesmo comportamento noutros computadores.
 
-A ferramenta foi desenvolvida e testada inicialmente no ambiente do seu criador.
+O feedback e os testes de outros utilizadores são bem-vindos.
 
-Ainda é necessário testar o seu comportamento em diferentes computadores, versões do Windows e configurações de hardware.
+## 📖 História do projeto
 
-O Repack Safe Installer não garante a resolução de todos os erros `Unarc.dll` ou `ISDone.dll`.
+Este projeto não nasceu de uma ideia abstrata. Nasceu de um problema real.
 
-## ⚠️ Avisos importantes
+Depois de inúmeras falhas, experiências, alterações de configurações e tentativas sem sucesso, começou a surgir uma solução própria.
 
-- O script executa operações que alteram determinadas configurações do Windows.
-- Algumas exclusões do Windows Defender podem permanecer ativas após a instalação.
-- Recomenda-se rever o código antes da execução.
-- Faz sempre uma cópia de segurança dos teus dados importantes.
-- Utiliza apenas instaladores e software provenientes de fontes em que confies.
+O percurso completo, incluindo os problemas encontrados, as experiências realizadas, as descobertas e os resultados dos testes, está documentado em:
 
-## 🤝 Comunidade
+➡️ [HISTORY.md — A história do Repack Safe Installer](HISTORY.md)
 
-Este projeto pretende ser partilhado com a comunidade.
+## 👨‍💻 Autor
 
-Todos são bem-vindos a utilizar, estudar, modificar e contribuir para a sua evolução, respeitando a licença e mantendo o reconhecimento da autoria original.
+Criado por **Nuno Ricardo**.
 
-Sugestões, testes e melhorias são bem-vindos!
+Projeto disponibilizado ao abrigo da licença **Apache License 2.0**.
 
-## 👤 Autor e créditos
-
-**Nuno Ricardo**
-
-GitHub: [@numipiri-maker](https://github.com/numipiri-maker)
-
-Projeto original: [Repack Safe Installer](https://github.com/numipiri-maker/Repack-Safe-Installer)
-
-A autoria do projeto original deve ser sempre reconhecida nas versões partilhadas ou modificadas.
-
----
-
-**Desenvolvido em Portugal 🇵🇹**
-
-*Um projeto independente, nascido de um problema real e desenvolvido através de experimentação e testes.*
+[English version](README_EN.md) · [História do projeto](HISTORY.md)
