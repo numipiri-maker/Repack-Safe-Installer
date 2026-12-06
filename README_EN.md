@@ -1,84 +1,65 @@
-# 🇬🇧 Repack Safe Installer
+# Repack Safe Installer
 
-**A Windows utility developed by Nuno Ricardo.**
+**A Windows utility born from real installation problems and developed through an extensive process of troubleshooting, testing and learning.**
 
-Repack Safe Installer was born from a real-world problem: repeated installation failures involving highly compressed software installers, often accompanied by errors such as `Unarc.dll` and `ISDone.dll`.
+**Repack Safe Installer** is a bilingual Windows utility (Portuguese and English), designed to prepare the Windows environment before demanding installation and decompression processes.
 
-After numerous attempts, experiments and tests with different Windows configurations, an approach was found that successfully resolved the problem in the developer's own environment.
+The project started after repeated installation failures involving errors such as `Unarc.dll` and `ISDone.dll`, despite trying several commonly recommended troubleshooting methods.
 
-That experience inspired this project.
+## 🚀 How to use
 
-The goal is to provide a simple tool that automates selected Windows installation environment preparation tasks and can be tested and improved by the community.
-
-## 🎯 Project Goals
-
-- Help investigate common installation errors.
-- Prepare a more suitable temporary installation environment.
-- Automate preparation and cleanup tasks.
-- Simplify technical procedures through a single script.
-- Share the solution with the community.
-- Collect feedback, suggestions and testing results.
+1. Download the latest version of the `.bat` file.
+2. Place it in the folder containing the installation files.
+3. Run it as Administrator.
+4. Select your preferred language.
+5. Choose the destination drive and folder.
+6. Follow the on-screen instructions.
 
 ## ⚙️ Features
 
-The current version includes:
-
 - Automatic installer detection.
-- Installation destination selection.
-- TEMP and TMP environment redirection.
-- SUBST drive mapping to simplify paths.
-- Virtual memory management.
-- Windows Defender exclusion management.
-- Temporary system configuration adjustments.
-- Cleanup after installation.
+- Temporary directory configuration (`TEMP` and `TMP`).
+- Temporary virtual drive mapping through `SUBST` to shorten source file paths.
+- System environment preparation before installation.
+- Temporary processor power settings configuration.
+- Launching the installer with elevated process priority.
+- Microsoft Defender exclusion management.
+- Monitoring of selected decompression helper processes.
+- Restoration of selected system settings after installation.
 
-## 🌍 Languages
+The availability and behavior of some features may vary depending on the Windows version and computer configuration.
 
-A bilingual interface is planned:
+## ⚠️ Important information
 
-- 🇵🇹 Portuguese
-- 🇬🇧 English
+- Administrator permissions are required.
+- The utility temporarily changes certain Windows settings.
+- Microsoft Defender exclusions may reduce protection against threats. Always review the exclusions that are applied.
+- Additional virtual memory configuration is not guaranteed on every drive.
+- Temporary files may be retained for diagnostic purposes.
+- Only use installation files from sources you trust.
 
-Users will be able to select their preferred language at startup.
+## 🧪 Testing
 
-## 🚧 Project Status
+The project has been tested on its creator's computer, including successfully completed installations and file integrity verification.
 
-**Under development — Community testing preparation.**
+Results obtained on one specific hardware configuration do not guarantee the same behavior on other computers.
 
-The tool was initially developed and tested in the creator's own environment.
+Community testing and feedback are welcome.
 
-Further testing is required across different computers, Windows versions and hardware configurations.
+## 📖 Project history
 
-Repack Safe Installer does not guarantee a solution for every `Unarc.dll` or `ISDone.dll` error.
+This project did not start as an abstract idea. It started with a real problem.
 
-## ⚠️ Important Notes
+After numerous installation failures, experiments, configuration changes and unsuccessful troubleshooting attempts, the idea of developing a dedicated solution began to take shape.
 
-- The script performs operations that modify selected Windows settings.
-- Some Windows Defender exclusions may remain active after installation.
-- Reviewing the source code before execution is recommended.
-- Always back up important data.
-- Only use installers and software from sources you trust.
+The complete journey, including the problems encountered, experiments, discoveries and test results, is documented in:
 
-## 🤝 Community
+➡️ [HISTORY.md — The story behind Repack Safe Installer](HISTORY.md)
 
-This project is intended to be shared with the community.
+## 👨‍💻 Author
 
-Everyone is welcome to use, study, modify and contribute to its development, provided the license terms are respected and the original authorship is acknowledged.
+Created by **Nuno Ricardo**.
 
-Testing, suggestions and improvements are welcome!
+Released under the **Apache License 2.0**.
 
-## 👤 Author and Credits
-
-**Nuno Ricardo**
-
-GitHub: [@numipiri-maker](https://github.com/numipiri-maker)
-
-Original project: [Repack Safe Installer](https://github.com/numipiri-maker/Repack-Safe-Installer)
-
-Original authorship must always be acknowledged in shared or modified versions.
-
----
-
-**Developed in Portugal 🇵🇹**
-
-*An independent project, born from a real-world problem and developed through experimentation and testing.*
+[Versão em português](README.md) · [Project history](HISTORY.md)
