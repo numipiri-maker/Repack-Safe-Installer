@@ -54,8 +54,7 @@ After numerous installation failures, experiments, configuration changes and uns
 
 The complete journey, including the problems encountered, experiments, discoveries and test results, is documented in:
 
-➡️ [HISTORY.md — The story behind Repack Safe Installer](HISTORY.md)
-
+➡️ [HISTORY_EN.md — The Story Behind Repack Safe Installer](HISTORY_EN.md)
 ## 👨‍💻 Author
 
 Created by **Nuno Ricardo**.
