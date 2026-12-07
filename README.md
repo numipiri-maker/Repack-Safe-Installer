@@ -1,128 +1,252 @@
 # Repack Safe Installer
 
-**Uma ferramenta para Windows, criada a partir de problemas reais de instalação e desenvolvida através de um processo contínuo de resolução de problemas, testes e aperfeiçoamento.**
+**Uma ferramenta independente para preparar e acompanhar instalações de
+software de instalação fornecido pelo utilizador.**
 
-O Repack Safe Installer é uma ferramenta independente para Windows, concebida para preparar o ambiente do sistema antes de processos de instalação e descompressão exigentes.
+-   **Autor:** Nuno Ricardo
+-   **Idioma:** Português (Portugal) / English
+-   **Plataforma:** Windows
+-   **Versão documentada:** BETA5.4 --- candidata à publicação
+-   **Repositório:**
+    https://github.com/numipiri-maker/Repack-Safe-Installer
 
-O projeto surgiu após várias falhas de instalação, incluindo erros como `Unarc.dll` e `ISDone.dll`, apesar de terem sido experimentadas diversas soluções habitualmente recomendadas.
+> O Repack Safe Installer não inclui, aloja, fornece nem distribui
+> jogos, instaladores, ficheiros protegidos por direitos de autor,
+> cracks, chaves ou cópias não autorizadas. O utilizador tem de fornecer
+> os seus próprios ficheiros e garantir que tem o direito de os
+> utilizar.
 
-## 🚀 Como utilizar
+## Índice
 
-1. Descarrega a versão mais recente do ficheiro `.bat`.
-2. Coloca-o na mesma pasta dos ficheiros de instalação.
-3. Faz duplo clique no ficheiro `.bat` para iniciar o programa. **Não precisas de o executar manualmente como Administrador.**
-4. Se forem necessários privilégios de administrador, o Windows apresenta automaticamente a janela de confirmação do Controlo de Conta de Utilizador (UAC).
-5. Seleciona o idioma pretendido: Português ou Inglês.
-6. Escolhe a unidade de destino.
-7. O programa prepara a estrutura de pastas `Games` e sugere um caminho para a instalação.
-8. Introduz o caminho sugerido no instalador, quando solicitado.
-9. Aguarda até que a instalação e os componentes adicionais, incluindo o DirectX, estejam concluídos.
+-   [O que é](#o-que-é)
+-   [Funcionalidades](#funcionalidades)
+-   [Requisitos](#requisitos)
+-   [Como utilizar](#como-utilizar)
+-   [O que o programa altera](#o-que-o-programa-altera)
+-   [Segurança e transparência](#segurança-e-transparência)
+-   [Testes realizados](#testes-realizados)
+-   [Limitações conhecidas](#limitações-conhecidas)
+-   [Licença e marcas de terceiros](#licença-e-marcas-de-terceiros)
 
-## ⚙️ Funcionalidades
+## O que é
 
-- Interface bilingue: Português (Portugal) e Inglês.
-- Deteção automática do instalador.
-- Verificação do espaço livre na unidade de destino.
-- Organização das pastas de destino dentro da pasta `Games`.
-- Configuração temporária dos diretórios (`TEMP` e `TMP`).
-- Criação de uma unidade virtual temporária através de `SUBST`, para encurtar os caminhos dos ficheiros de origem.
-- Preparação do ambiente do sistema para processos exigentes de instalação e descompressão.
-- Ajustes temporários das definições de energia do processador.
-- Execução do instalador com prioridade de processo elevada.
-- Monitorização de determinados processos auxiliares de descompressão.
-- Gestão das exclusões do Microsoft Defender.
-- Reposição e verificação das definições de energia originais do processador.
-- Reposição do estado original do serviço Windows Search.
-- Remoção dos diretórios temporários e da unidade virtual após a instalação.
-- Fecho automático da janela da Linha de Comandos após a conclusão do processo.
+O Repack Safe Installer é um script Windows em formato `.bat` que
+utiliza PowerShell para preparar o ambiente, iniciar um instalador que
+se encontre na mesma pasta do script e acompanhar o processo até este
+terminar ou ser cancelado.
 
-A disponibilidade e o comportamento de algumas funcionalidades podem variar consoante a versão do Windows e a configuração do computador.
+O projeto nasceu da necessidade de tornar mais controlada a execução de
+instaladores que podem ser sensíveis a caminhos longos, utilização de
+recursos do sistema e processos auxiliares de descompressão. O objetivo
+é automatizar tarefas temporárias e, no final, tentar repor o estado
+anterior do Windows.
 
-## 💽 Unidade virtual temporária (SUBST)
+O programa não altera nem substitui o conteúdo do instalador fornecido
+pelo utilizador.
 
-Durante a preparação da instalação, o Repack Safe Installer pode criar uma unidade virtual temporária, identificada por uma letra como `W:` ou outra letra disponível.
+## Funcionalidades
 
-Não se trata de um disco físico nem de uma partição real. É um mapeamento temporário criado através da funcionalidade `SUBST` do Windows, que permite aceder à pasta de origem através de um caminho mais curto.
+-   Interface bilingue: Português (Portugal) e Inglês.
+-   Deteção de um executável de instalação na pasta do script.
+-   Seleção da unidade de destino e utilização de uma pasta `Games`.
+-   Criação de um caminho curto para a origem através de uma unidade
+    virtual `SUBST`, usando uma letra disponível.
+-   Pasta temporária `Repack_Temp` na unidade de destino e
+    redirecionamento temporário das variáveis `TEMP` e `TMP`.
+-   Ajustes temporários de energia do processador durante a instalação:
+    modo Boost desativado e limite máximo de 99%.
+-   Registo dos valores originais de energia AC/DC e tentativa de
+    reposição com leitura de verificação.
+-   Exclusões temporárias selecionadas no Microsoft Defender durante o
+    processo.
+-   Identificação da pasta de instalação efetivamente criada para
+    manter, quando identificada, uma exclusão permanente limitada a essa
+    pasta.
+-   Monitorização do instalador e de determinados processos auxiliares
+    de descompressão.
+-   Paragem/reinício do serviço Windows Search de acordo com o estado
+    inicial observado.
+-   Remoção da unidade virtual e da pasta temporária no final.
+-   Conclusão automática da janela CMD, sem exigir um clique para
+    retomar a execução.
 
-**É normal que esta unidade virtual apareça no Explorador de Ficheiros como uma unidade adicional.**
+## Requisitos
 
-- Não representa um novo disco físico.
-- Não ocupa espaço de armazenamento adicional.
-- É utilizada temporariamente para simplificar o acesso aos ficheiros de instalação.
-- É removida automaticamente quando o processo termina.
+-   Windows 10 ou Windows 11.
+-   Windows PowerShell disponível no Windows.
+-   Permissões de administrador: o script solicita elevação UAC quando
+    necessário.
+-   Instalador `.exe` fornecido pelo próprio utilizador, colocado na
+    mesma pasta do script.
+-   Espaço livre suficiente na unidade de destino e na unidade de
+    origem.
 
-Não removas nem alteres esta unidade virtual enquanto a instalação estiver em curso.
+O comportamento pode variar consoante a versão do Windows, políticas de
+segurança, antivírus, permissões, tipo de instalador, processos
+auxiliares e configuração de hardware.
 
-## 🛡️ Microsoft Defender
+## Como utilizar
 
-O programa gere exclusões temporárias para reduzir possíveis interferências durante o processo de instalação.
+1.  Descarrega o ficheiro `.bat` a partir da secção **Releases** do
+    GitHub (quando existir uma release publicada).
+2.  Coloca o script na mesma pasta do instalador `.exe` que pretendes
+    executar.
+3.  Executa o script. Se forem necessárias permissões elevadas, aceita o
+    pedido UAC.
+4.  Escolhe Português ou English.
+5.  Seleciona a raiz da unidade de destino onde será criada a pasta
+    `Games`.
+6.  Lê os avisos de espaço disponível e confirma se pretendes continuar.
+7.  Quando o instalador abrir, utiliza o caminho de destino indicado
+    pelo Repack Safe Installer.
+8.  Não feches à força a janela do Repack Safe Installer enquanto o
+    instalador ou os processos auxiliares estiverem ativos.
+9.  Quando o instalador terminar ou for cancelado, aguarda a limpeza
+    automática e a reposição das definições.
 
-Após a instalação, as exclusões temporárias são removidas e apenas é mantida a exclusão correspondente à pasta específica de instalação do jogo, quando essa pasta pode ser identificada corretamente.
+A letra da unidade virtual SUBST é escolhida automaticamente entre as
+letras disponíveis. Pode aparecer no Explorador ou em ferramentas do
+Windows durante a execução. Não representa um disco físico nem duplica
+os ficheiros. É removida no fim do processo.
 
-**Importante:** As exclusões do Microsoft Defender reduzem a proteção em tempo real dos ficheiros e pastas abrangidos. Utiliza esta funcionalidade apenas com ficheiros provenientes de fontes em que confies e verifica regularmente as exclusões configuradas no Windows.
+## O que o programa altera
 
-## ⚠️ Informações importantes
+Durante a execução, o programa pode:
 
-- São necessários privilégios de administrador para determinadas operações. Quando necessário, o Windows apresenta automaticamente um pedido de autorização.
-- Algumas definições de energia do processador são temporariamente ajustadas, sendo feita uma tentativa de reposição dos valores originais após a instalação.
-- A reposição destas definições é verificada antes de o programa terminar.
-- As exclusões do Microsoft Defender podem reduzir a proteção contra ameaças de segurança.
-- As definições de memória virtual existentes são preservadas; não é criado automaticamente um ficheiro de paginação adicional.
-- O comportamento de determinadas funcionalidades pode variar consoante a versão do Windows e a configuração do computador.
-- Utiliza apenas ficheiros de instalação provenientes de fontes em que confies.
+-   Solicitar privilégios de administrador.
+-   Criar e remover uma unidade virtual SUBST que aponta para a pasta de
+    origem.
+-   Criar `Games` e `Repack_Temp` na unidade selecionada.
+-   Alterar temporariamente `TEMP` e `TMP` no processo e ambiente usados
+    para iniciar o instalador.
+-   Alterar temporariamente duas definições do plano de energia do
+    processador: `PERFBOOSTMODE` e `PROCTHROTTLEMAX`.
+-   Adicionar exclusões temporárias ao Microsoft Defender e, se
+    conseguir identificar inequivocamente a pasta real do jogo, manter
+    uma exclusão para essa pasta.
+-   Parar temporariamente o Windows Search se este estiver em execução e
+    tentar repor o estado inicial.
+-   Iniciar o instalador e monitorizar processos associados.
 
-## 🖥️ Ambiente de testes do autor
+No teste documentado, os valores originais do processador eram Boost `2`
+(Agressivo) e limite máximo `100%`, tanto em AC como em DC. Durante a
+instalação foram usados Boost `0` e limite `99%`. Estes valores são
+específicos do ambiente testado; o programa deve guardar e repor os
+valores encontrados em cada computador, não assumir que são sempre `2` e
+`100`.
 
-O Repack Safe Installer foi desenvolvido e testado no seguinte ambiente:
+**Importante:** exclusões do Microsoft Defender reduzem a proteção
+antimalware nas localizações excluídas. A exclusão permanente da pasta
+do jogo só deve ser mantida quando a pasta real for identificada. O
+utilizador deve rever as exclusões no Windows Security depois da
+execução.
 
-- **Sistema Operativo:** Windows 11
-- **Build do Windows:** `10.0.26300.10075`
-- **Processador:** AMD Ryzen 7 5700X
-- **Núcleos / Threads:** 8 / 16
-- **Plano de energia:** Desempenho Máximo (Ultimate Performance)
+O programa não cria um ficheiro de paginação adicional. A configuração
+de memória virtual existente é preservada.
 
-Esta configuração corresponde ao ambiente de testes do autor. A compatibilidade com outras configurações de hardware e versões do Windows ainda não foi validada de forma abrangente.
+## Segurança e transparência
 
-## 🧪 Testes
+O script executa um instalador externo fornecido pelo utilizador com
+permissões elevadas. Só deve ser utilizado com ficheiros cuja origem e
+legitimidade o utilizador tenha verificado.
 
-O projeto foi testado no computador do seu criador, incluindo instalações concluídas com sucesso e verificação da integridade dos ficheiros.
+Antes de executar: - Confirma a origem e a integridade do instalador. -
+Revê o código-fonte deste repositório. - Lê os pedidos de elevação e as
+alterações propostas. - Não uses o programa com ficheiros desconhecidos
+ou suspeitos. - Mantém cópias de segurança dos dados importantes.
 
-Durante um dos testes, envolvendo *The Legend of Zelda: Ocarina of Time*, a instalação foi concluída em **39 minutos e 16 segundos**, com **41 ficheiros verificados e zero erros**.
+O Repack Safe Installer é fornecido **"tal como está"**, sem garantia de
+compatibilidade universal ou ausência de erros. O utilizador é
+responsável pelos ficheiros que executa e pelas decisões de segurança no
+seu sistema.
 
-Foi também confirmada a reposição das definições de energia do processador, a remoção dos diretórios temporários e a manutenção da exclusão do Microsoft Defender apenas na pasta de instalação do jogo.
+## Testes realizados
 
-Os resultados obtidos numa configuração específica de hardware não garantem o mesmo comportamento noutros computadores.
+### Ambiente de teste documentado
 
-**Procuramos utilizadores interessados em testar a ferramenta e ajudar a avaliar a sua compatibilidade com diferentes configurações de hardware e versões do Windows.**
+  Componente                           Ambiente
+  ------------------------------------ ---------------------------------
+  Sistema operativo                    Windows 11
+  Build do Windows                     `10.0.26300.10075`
+  Processador                          AMD Ryzen 7 5700X
+  Núcleos / threads                    8 / 16
+  Plano de energia                     Desempenho Máximo
+  Memória RAM detetada                 32 GB
+  GPU observada no teste de arranque   NVIDIA GeForce RTX 3070 Ti 8 GB
 
-Todos os testes e comentários da comunidade são bem-vindos.
+### Teste de instalação --- BETA5.3
 
-## ⚖️ Aviso legal e direitos de terceiros
+-   Destino: unidade `G:` (SSD), pasta `G:\Games`.
+-   Tempo reportado pelo instalador: **36 minutos e 27 segundos**.
+-   Verificação: **41/41 ficheiros**, zero erros CRC.
+-   A pasta real do jogo permaneceu no destino após a limpeza.
+-   `Repack_Temp` foi removida.
+-   A unidade virtual SUBST foi removida.
+-   As exclusões temporárias foram removidas.
+-   Foi mantida uma exclusão limitada à pasta real identificada do jogo.
+-   O Windows Search foi iniciado no final.
+-   As definições de energia do processador foram restauradas e
+    verificadas: Boost `2/2` e limite `100/100%`.
+-   O jogo foi iniciado até ao menu principal do respetivo
+    software/emulador.
 
-O **Repack Safe Installer** é uma ferramenta independente para Windows, desenvolvida por Nuno Ricardo.
+Este teste confirma o resultado naquele computador e com aquele
+instalador. Não representa um teste de compatibilidade com todos os
+jogos, instaladores ou configurações.
 
-Este projeto não é afiliado, patrocinado, aprovado ou associado a qualquer criador ou editor de videojogos, grupo de repacks ou fornecedor de software de terceiros.
+### Teste de cancelamento e fecho automático --- BETA5.4
 
-A ferramenta não inclui, aloja, distribui nem disponibiliza ligações para jogos, ficheiros de instalação protegidos por direitos de autor, cracks, chaves de licença ou cópias não autorizadas de software.
+Foi iniciado o instalador e depois cancelado, sem concluir uma
+instalação completa. O utilizador observou que o script executou a
+limpeza e terminou sem ser necessário clicar na janela CMD. Foi também
+confirmado que o processador regressou aos valores de referência do
+ambiente: Boost `2/2` e limite `100/100%`.
 
-Os utilizadores são responsáveis por garantir que os ficheiros de instalação utilizados foram obtidos legalmente e que a sua utilização respeita a legislação aplicável e os termos de licenciamento do software em causa.
+Este teste valida o percurso de cancelamento observado, não substitui um
+teste de instalação completa da BETA5.4.
 
-Todos os nomes, marcas registadas e referências a produtos de terceiros pertencem aos respetivos proprietários e são utilizados exclusivamente para fins de identificação, referência ou descrição.
+### Teste de interface
 
-## 📖 História do projeto
+A interface foi observada em Português (Portugal) e em Inglês. A seleção
+de inglês foi verificada visualmente na fase de preparação. Não foi
+realizado um teste completo de instalação em inglês.
 
-Este projeto não começou como uma ideia abstrata. Começou com um problema real.
+## Limitações conhecidas
 
-Depois de inúmeras falhas de instalação, experiências, alterações de configurações e tentativas de resolução sem sucesso, começou a ganhar forma a ideia de desenvolver uma solução própria.
+-   Os testes foram realizados num único computador principal.
+-   A deteção da pasta de instalação depende da estrutura criada pelo
+    instalador; se não for possível identificar uma única pasta real, o
+    programa não deve criar uma exclusão permanente por suposição.
+-   Instaladores diferentes podem utilizar processos auxiliares,
+    diretórios ou comportamentos que não foram testados.
+-   A reposição de serviços e definições do Windows depende das
+    permissões e do estado do sistema.
+-   O sucesso de um teste não garante que o mesmo resultado ocorra
+    noutro hardware ou versão do Windows.
 
-O percurso completo, incluindo os problemas encontrados, as experiências realizadas, as descobertas e os resultados dos testes, está documentado em:
+Relatos de erros e testes em configurações diferentes são bem-vindos
+através da secção Issues do GitHub.
 
-➡️ [HISTORY.md — A história do Repack Safe Installer](HISTORY.md)
+## Licença e marcas de terceiros
 
-## 👨‍💻 Autor
+O código deste projeto é disponibilizado ao abrigo da **Apache License
+2.0**. Consulta o ficheiro `LICENSE`.
 
-Criado por **Nuno Ricardo**.
+Repack Safe Installer é um projeto independente, não afiliado,
+patrocinado ou endossado pela Microsoft, por fabricantes de hardware,
+por criadores ou editores de jogos, nem por grupos ou serviços de
+distribuição de terceiros.
 
-Projeto disponibilizado ao abrigo da **Apache License 2.0**.
+Nomes de produtos, jogos, empresas e marcas de terceiros são mencionados
+apenas para identificação, referência ou descrição. Os respetivos
+direitos pertencem aos seus titulares.
 
-[English version](README_EN.md) · [História do projeto](HISTORY.md)
+O projeto não inclui, aloja, fornece ou distribui jogos, instaladores
+protegidos, conteúdos com direitos de autor, cracks, chaves, ferramentas
+de contorno de licenças ou cópias não autorizadas. Cabe ao utilizador
+garantir que possui os direitos necessários para utilizar os ficheiros
+que fornece ao programa.
+
+------------------------------------------------------------------------
+
+**Desenvolvido por Nuno Ricardo.**
