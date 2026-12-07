@@ -13,8 +13,8 @@ The project started after repeated installation failures involving errors such a
 3. Double-click the `.bat` file to launch the program. **There is no need to manually run it as Administrator.**
 4. If administrative privileges are required, Windows will automatically display a User Account Control (UAC) confirmation prompt.
 5. Select your preferred language: Portuguese or English.
-6. Choose the destination drive where you want to install the game.
-7. The program automatically prepares the `Games` folder structure and suggests an installation path.
+6. Choose the destination drive.
+7. The program prepares the `Games` folder structure and suggests an installation path.
 8. Enter the suggested path in the game installer when prompted.
 9. Wait until the installation and any additional components, including DirectX, have finished.
 
@@ -22,8 +22,8 @@ The project started after repeated installation failures involving errors such a
 
 - Bilingual interface: Portuguese (Portugal) and English.
 - Automatic installer detection.
-- Available destination drive space verification.
-- Automatic creation and organization of destination directories inside `Games`.
+- Destination drive available space verification.
+- Organization of destination directories inside `Games`.
 - Temporary directory configuration (`TEMP` and `TMP`).
 - Temporary virtual drive mapping through `SUBST` to shorten source file paths.
 - System environment preparation for demanding installation and decompression processes.
@@ -64,7 +64,7 @@ After installation, temporary exclusions are removed and only the exclusion for 
 ## ⚠️ Important information
 
 - Administrative privileges are required for certain operations. Windows automatically displays a permission request when necessary.
-- Certain processor power settings are temporarily adjusted and the program attempts to restore their original values after installation.
+- Certain processor power settings are temporarily adjusted, and the program attempts to restore their original values after installation.
 - Restoration of these settings is verified before the program closes.
 - Microsoft Defender exclusions may reduce protection against security threats.
 - Existing virtual memory settings are preserved; an additional paging file is not automatically created.
@@ -82,6 +82,18 @@ The restoration of processor power settings, removal of temporary directories an
 Results obtained on one specific hardware configuration do not guarantee the same behavior on other computers.
 
 Community testing and feedback are welcome.
+
+## ⚖️ Disclaimer and third-party rights
+
+**Repack Safe Installer** is an independent Windows utility developed by Nuno Ricardo.
+
+This project is not affiliated with, sponsored by, endorsed by, or associated with any game developer, publisher, repack group, or third-party software provider.
+
+The utility does not include, host, distribute, or provide links to games, copyrighted installation files, cracks, license keys, or unauthorized copies of software.
+
+Users are responsible for ensuring that the installation files they use are legally obtained and that their use complies with applicable laws and the relevant software licensing terms.
+
+All third-party names, trademarks and product references belong to their respective owners and are used solely for identification, reference or descriptive purposes.
 
 ## 📖 Project history
 
