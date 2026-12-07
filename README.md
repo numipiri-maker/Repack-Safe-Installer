@@ -13,9 +13,9 @@ O projeto nasceu depois de sucessivas falhas de instalação associadas a erros 
 3. Faz duplo clique no ficheiro `.bat` para iniciar o programa. **Não é necessário executá-lo manualmente como Administrador.**
 4. Se forem necessárias permissões administrativas, o Windows apresentará automaticamente um pedido de confirmação (UAC).
 5. Seleciona o idioma pretendido: Português ou Inglês.
-6. Escolhe a unidade de destino onde pretendes instalar o jogo.
-7. O programa prepara automaticamente a estrutura de pastas `Games` e apresenta o caminho sugerido para a instalação.
-8. Introduz esse caminho no instalador do jogo quando solicitado.
+6. Escolhe a unidade de destino.
+7. O programa prepara a estrutura de pastas `Games` e apresenta um caminho sugerido para a instalação.
+8. Introduz o caminho indicado no instalador do jogo, quando solicitado.
 9. Aguarda até que a instalação e os componentes adicionais, incluindo o DirectX, terminem.
 
 ## ⚙️ Funcionalidades
@@ -23,9 +23,9 @@ O projeto nasceu depois de sucessivas falhas de instalação associadas a erros 
 - Interface bilingue: Português (Portugal) e Inglês.
 - Deteção automática do instalador.
 - Verificação do espaço disponível na unidade de destino.
-- Criação e organização de diretórios de destino dentro de `Games`.
+- Organização dos diretórios de destino dentro de `Games`.
 - Configuração temporária dos diretórios `TEMP` e `TMP`.
-- Criação de uma unidade virtual temporária através de `SUBST`, para encurtar o caminho dos ficheiros de origem.
+- Criação de uma unidade virtual temporária através de `SUBST`, para encurtar os caminhos dos ficheiros de origem.
 - Preparação do ambiente do sistema para instalações e descompressões exigentes.
 - Ajuste temporário de parâmetros de energia do processador.
 - Execução do instalador com prioridade elevada.
@@ -35,6 +35,8 @@ O projeto nasceu depois de sucessivas falhas de instalação associadas a erros 
 - Recuperação do estado original do serviço Windows Search.
 - Remoção dos diretórios temporários e da unidade virtual após a instalação.
 - Fecho automático da janela de comando após a conclusão do processo.
+
+A disponibilidade e o comportamento de algumas funcionalidades podem variar consoante a versão do Windows e a configuração do computador.
 
 ## 💽 Unidade virtual temporária (SUBST)
 
@@ -61,11 +63,11 @@ Após a conclusão, as exclusões temporárias são removidas e é mantida apena
 
 ## ⚠️ Informação importante
 
-- Requer permissões administrativas para determinadas operações. O pedido de autorização é apresentado automaticamente pelo Windows quando necessário.
-- Altera temporariamente determinados parâmetros de energia do processador e procura restaurar os valores originais após a instalação.
-- A reposição das configurações é verificada antes do encerramento do programa.
+- São necessárias permissões administrativas para determinadas operações. O pedido de autorização é apresentado automaticamente pelo Windows quando necessário.
+- Alguns parâmetros de energia do processador são alterados temporariamente e o programa procura restaurar os valores originais após a instalação.
+- A reposição das definições de energia é verificada antes do encerramento do programa.
 - As exclusões do Microsoft Defender podem reduzir a proteção contra ameaças.
-- A configuração de memória virtual existente é mantida; não é criado automaticamente um ficheiro de paginação adicional.
+- As definições de memória virtual existentes são mantidas. Não é criado automaticamente um ficheiro de paginação adicional.
 - O comportamento de algumas funcionalidades pode variar consoante a versão do Windows e a configuração do computador.
 - Utiliza apenas ficheiros de instalação provenientes de fontes em que confias.
 
@@ -73,13 +75,25 @@ Após a conclusão, as exclusões temporárias são removidas e é mantida apena
 
 O projeto foi testado no computador do seu autor, incluindo instalações concluídas com sucesso e verificações de integridade dos ficheiros.
 
-Num dos testes realizados com o *The Legend of Zelda: Ocarina of Time*, a instalação foi concluída em 39 minutos e 16 segundos, com 41 ficheiros verificados e zero erros.
+Num dos testes realizados com *The Legend of Zelda: Ocarina of Time*, a instalação foi concluída em 39 minutos e 16 segundos, com 41 ficheiros verificados e zero erros.
 
-Foi também confirmada a reposição dos parâmetros de energia do processador, a remoção dos diretórios temporários e a manutenção da exclusão do Defender apenas na pasta do jogo.
+Foi também confirmada a reposição dos parâmetros de energia do processador, a remoção dos diretórios temporários e a manutenção da exclusão do Microsoft Defender apenas na pasta do jogo.
 
 Os resultados obtidos numa configuração específica não garantem o mesmo comportamento noutros computadores.
 
 O feedback e os testes de outros utilizadores são bem-vindos.
+
+## ⚖️ Aviso legal e direitos de terceiros
+
+O **Repack Safe Installer** é uma ferramenta independente para Windows, desenvolvida por Nuno Ricardo.
+
+Este projeto não é afiliado, patrocinado, aprovado ou associado a qualquer criador ou distribuidor de jogos, grupo de repacks ou fornecedor de software de terceiros.
+
+A ferramenta não inclui, aloja, distribui nem disponibiliza ligações para jogos, ficheiros de instalação protegidos por direitos de autor, cracks, chaves de licença ou cópias não autorizadas de software.
+
+Os utilizadores são responsáveis por garantir que os ficheiros de instalação utilizados foram obtidos legalmente e que a sua utilização respeita a legislação aplicável e os termos de licenciamento do respetivo software.
+
+Todos os nomes comerciais, marcas registadas e referências a produtos de terceiros pertencem aos respetivos titulares e são utilizados exclusivamente para fins de identificação, referência ou descrição.
 
 ## 📖 História do projeto
 
@@ -89,7 +103,7 @@ Depois de inúmeras falhas, experiências, alterações de configurações e ten
 
 O percurso completo, incluindo os problemas encontrados, as experiências realizadas, as descobertas e os resultados dos testes, está documentado em:
 
-➡️ [STORY.md — A história do Repack Safe Installer](https://github.com/numipiri-maker/Repack-Safe-Installer/blob/main/STORY.md)
+➡️ [HISTORY.md — A história do Repack Safe Installer](HISTORY.md)
 
 ## 👨‍💻 Autor
 
@@ -97,4 +111,4 @@ Criado por **Nuno Ricardo**.
 
 Projeto disponibilizado ao abrigo da licença **Apache License 2.0**.
 
-[English version](https://github.com/numipiri-maker/Repack-Safe-Installer/blob/main/README_EN.md) · [História do projeto](https://github.com/numipiri-maker/Repack-Safe-Installer/blob/main/STORY.md)
+[English version](README_EN.md) · [História do projeto](HISTORY.md)
