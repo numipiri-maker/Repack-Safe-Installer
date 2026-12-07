@@ -15,7 +15,7 @@ O projeto nasceu depois de sucessivas falhas de instalação associadas a erros 
 5. Seleciona o idioma pretendido: Português ou Inglês.
 6. Escolhe a unidade de destino.
 7. O programa prepara a estrutura de pastas `Games` e apresenta um caminho sugerido para a instalação.
-8. Introduz o caminho indicado no instalador do jogo, quando solicitado.
+8. Introduz o caminho indicado no instalador quando solicitado.
 9. Aguarda até que a instalação e os componentes adicionais, incluindo o DirectX, terminem.
 
 ## ⚙️ Funcionalidades
@@ -71,6 +71,18 @@ Após a conclusão, as exclusões temporárias são removidas e é mantida apena
 - O comportamento de algumas funcionalidades pode variar consoante a versão do Windows e a configuração do computador.
 - Utiliza apenas ficheiros de instalação provenientes de fontes em que confias.
 
+## 🖥️ Ambiente de teste do autor
+
+O Repack Safe Installer foi desenvolvido e testado no seguinte ambiente:
+
+- **Sistema operativo:** Windows 11
+- **Compilação do Windows:** `10.0.26300.10075`
+- **Processador:** AMD Ryzen 7 5700X
+- **Núcleos / Threads:** 8 / 16
+- **Plano de energia:** Desempenho Máximo
+
+Esta configuração corresponde ao ambiente de teste do autor. A compatibilidade com outras configurações de hardware e versões do Windows ainda não foi validada de forma abrangente.
+
 ## 🧪 Testes
 
 O projeto foi testado no computador do seu autor, incluindo instalações concluídas com sucesso e verificações de integridade dos ficheiros.
@@ -80,6 +92,8 @@ Num dos testes realizados com *The Legend of Zelda: Ocarina of Time*, a instala�
 Foi também confirmada a reposição dos parâmetros de energia do processador, a remoção dos diretórios temporários e a manutenção da exclusão do Microsoft Defender apenas na pasta do jogo.
 
 Os resultados obtidos numa configuração específica não garantem o mesmo comportamento noutros computadores.
+
+**Procuramos utilizadores interessados em testar a ferramenta e ajudar a avaliar a sua compatibilidade com diferentes configurações de hardware e versões do Windows.**
 
 O feedback e os testes de outros utilizadores são bem-vindos.
 
@@ -103,7 +117,7 @@ Depois de inúmeras falhas, experiências, alterações de configurações e ten
 
 O percurso completo, incluindo os problemas encontrados, as experiências realizadas, as descobertas e os resultados dos testes, está documentado em:
 
-➡️ [HISTORY.md — A história do Repack Safe Installer](HISTORY.md)
+➡️ [STORY.md — A história do Repack Safe Installer](STORY.md)
 
 ## 👨‍💻 Autor
 
@@ -111,4 +125,4 @@ Criado por **Nuno Ricardo**.
 
 Projeto disponibilizado ao abrigo da licença **Apache License 2.0**.
 
-[English version](README_EN.md) · [História do projeto](HISTORY.md)
+[English version](README_EN.md) · [História do projeto](STORY.md)
