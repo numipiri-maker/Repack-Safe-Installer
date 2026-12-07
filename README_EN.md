@@ -15,7 +15,7 @@ The project started after repeated installation failures involving errors such a
 5. Select your preferred language: Portuguese or English.
 6. Choose the destination drive.
 7. The program prepares the `Games` folder structure and suggests an installation path.
-8. Enter the suggested path in the game installer when prompted.
+8. Enter the suggested path in the installer when prompted.
 9. Wait until the installation and any additional components, including DirectX, have finished.
 
 ## ⚙️ Features
@@ -71,6 +71,18 @@ After installation, temporary exclusions are removed and only the exclusion for 
 - The behavior of certain features may vary depending on the Windows version and computer configuration.
 - Only use installation files from sources you trust.
 
+## 🖥️ Author's Test Environment
+
+Repack Safe Installer was developed and tested in the following environment:
+
+- **Operating System:** Windows 11
+- **Windows Build:** `10.0.26300.10075`
+- **Processor:** AMD Ryzen 7 5700X
+- **Cores / Threads:** 8 / 16
+- **Power Plan:** Ultimate Performance
+
+This configuration represents the author's test environment. Compatibility with other hardware configurations and Windows versions has not yet been comprehensively validated.
+
 ## 🧪 Testing
 
 The project has been tested on its creator's computer, including successfully completed installations and file integrity verification.
@@ -81,9 +93,11 @@ The restoration of processor power settings, removal of temporary directories an
 
 Results obtained on one specific hardware configuration do not guarantee the same behavior on other computers.
 
+**We are looking for users interested in testing the utility and helping evaluate its compatibility across different hardware configurations and Windows versions.**
+
 Community testing and feedback are welcome.
 
-## ⚖️ Disclaimer and third-party rights
+## ⚖️ Disclaimer and Third-Party Rights
 
 **Repack Safe Installer** is an independent Windows utility developed by Nuno Ricardo.
 
@@ -95,7 +109,7 @@ Users are responsible for ensuring that the installation files they use are lega
 
 All third-party names, trademarks and product references belong to their respective owners and are used solely for identification, reference or descriptive purposes.
 
-## 📖 Project history
+## 📖 Project History
 
 This project did not start as an abstract idea. It started with a real problem.
 
