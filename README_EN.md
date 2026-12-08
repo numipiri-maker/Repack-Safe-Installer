@@ -1,3 +1,5 @@
+![Repack Safe Installer](assets/repack-safe-installer-banner.png)
+
 # Repack Safe Installer
 
 **An independent Windows utility to prepare, launch, and monitor installer processes supplied by the user.**
