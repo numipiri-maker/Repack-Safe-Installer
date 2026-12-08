@@ -1,0 +1,15 @@
+Repack Safe Installer - BETA5.9 release package
+
+Contents:
+- Repack-Safe-Installer-BETA5.9.bat (single-file installer; embeds and generates the recovery worker)
+- README.md (Portuguese)
+- README_EN.md (English)
+- STORY.md (project history, Portuguese)
+- HISTORY_EN.md (project history, English)
+- CHANGELOG.md
+- LICENSE
+- assets/ (project screenshots and archived BETA5.4 banner)
+
+SHA-256 of BAT: a64c961edcfbdc870b1986cca1a631f9b2de9d0c0508073ebcc74ffaaef7f213
+
+The BETA5.4 banner is retained as historical artwork and is not used as the BETA5.9 version banner.

@@ -183,6 +183,29 @@ Este teste valida o percurso de cancelamento observado na BETA5.4. A
 instalação completa e o arranque do jogo foram validados na BETA5.3, não
 repetidos na BETA5.4.
 
+
+## BETA5.5 a BETA5.8 --- Desenvolvimento da recuperação
+
+Depois da BETA5.4, o trabalho passou a concentrar-se na proteção contra interrupções inesperadas. Foram experimentadas várias abordagens para guardar o estado temporário da sessão, criar uma tarefa de recuperação no arranque e repor as definições do Windows caso o processo principal deixasse de executar.
+
+Durante esta fase foram encontrados problemas no processo de recuperação e a implementação foi revista. As versões intermédias não devem ser interpretadas como versões finais validadas; a documentação dos resultados confirmados fica associada à BETA5.9.
+
+## BETA5.9 --- Recuperação automática integrada no BAT
+
+A BETA5.9 mantém o fluxo de instalação da linha BETA5.4 e acrescenta uma camada de recuperação. O próprio BAT gera o ficheiro PowerShell de recuperação em `C:\ProgramData\RepackSafeInstaller`, guarda o estado da sessão em `recovery.json` e regista uma tarefa agendada executada como `SYSTEM` no arranque do Windows.
+
+Se o processo principal for interrompido, o mecanismo tenta repor os valores originais do processador, o estado do Windows Search, as exclusões temporárias do Defender, o mapeamento SUBST e a pasta temporária. Se a recuperação não puder ser confirmada, o registo e a tarefa permanecem para nova tentativa e uma nova instalação fica bloqueada enquanto houver recuperação pendente.
+
+### Testes BETA5.9 confirmados pelo utilizador
+
+- Instalação completa concluída com sucesso.
+- Interrupção forçada do processo Repack Safe Installer durante uma instalação, mantendo o instalador externo aberto.
+- Reinício do Windows após a interrupção.
+- Após o arranque, os ajustes temporários do processador já não estavam ativos.
+- `recovery.json` já não existia e a tarefa `RepackSafeInstaller-Recovery` tinha sido removida.
+
+Estes resultados foram observados no computador de teste descrito neste documento. Não constituem uma garantia de compatibilidade ou recuperação universal.
+
 ## Ambiente de teste documentado
 
   Componente                           Ambiente
@@ -196,6 +219,8 @@ repetidos na BETA5.4.
   GPU observada no teste de arranque   NVIDIA GeForce RTX 3070 Ti 8 GB
 
 ## Estado do projeto
+
+A BETA5.9 passou nos testes realizados de instalação completa e de interrupção forçada seguida de reinício, incluindo a reposição observada dos ajustes do processador e a remoção do registo e da tarefa de recuperação.
 
 A BETA5.3 demonstrou uma instalação completa bem-sucedida no computador
 de teste, incluindo verificação dos ficheiros, preservação da pasta

@@ -178,6 +178,29 @@ This test validates the observed cancellation path in BETA5.4. Full
 installation and game launch were validated in BETA5.3, not repeated in
 BETA5.4.
 
+
+## BETA5.5 to BETA5.8 --- Recovery development
+
+After BETA5.4, development focused on protection against unexpected interruption. Several approaches were tried to record temporary session state, create a startup recovery task, and restore Windows settings if the main process stopped unexpectedly.
+
+Issues were found in the recovery workflow and the implementation was revised. These intermediate builds should not be treated as final validated releases; confirmed results are documented for BETA5.9.
+
+## BETA5.9 --- Recovery integrated into the BAT
+
+BETA5.9 retains the BETA5.4 installation workflow and adds a recovery layer. The BAT itself generates the PowerShell recovery worker under `C:\ProgramData\RepackSafeInstaller`, records session state in `recovery.json`, and registers a scheduled task that runs as `SYSTEM` at Windows startup.
+
+If the main process is interrupted, the recovery mechanism attempts to restore the original processor values, Windows Search state, temporary Defender exclusions, SUBST mapping, and temporary directory. If recovery cannot be verified, the journal and task are retained for another attempt and a new installation is blocked while recovery remains pending.
+
+### BETA5.9 tests confirmed by the user
+
+- Full installation completed successfully.
+- The Repack Safe Installer process was forcibly terminated during an installation while the external installer remained open.
+- Windows was restarted after the interruption.
+- After startup, the temporary processor adjustments were no longer active.
+- `recovery.json` was absent and the `RepackSafeInstaller-Recovery` scheduled task had been removed.
+
+These results were observed on the documented test computer. They do not guarantee universal compatibility or recovery on every system.
+
 ## Documented test environment
 
   Component                         Environment
@@ -191,6 +214,8 @@ BETA5.4.
   GPU observed during launch test   NVIDIA GeForce RTX 3070 Ti 8 GB
 
 ## Project status
+
+BETA5.9 passed the user-reported full-installation test and the forced-interruption/restart recovery test, including observed restoration of processor settings and removal of the recovery journal and scheduled task.
 
 BETA5.3 demonstrated a successful full installation on the test
 computer, including file verification, preservation of the final folder,
